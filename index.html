@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aurelia Sarees</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Poppins',sans-serif;
+  background:#FFF8F3;
+  padding-top:80px;
+  overflow-x:hidden;
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.custom-navbar{
+  background:#fff;
+  height:70px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+.logo-img{height:42px;transform:scale(1.6)}
+.nav-link{color:#3A2C2A!important;font-weight:500;margin:0 12px;cursor:pointer;}
+.nav-link:hover{color:#d35b5b!important}
+.icon-btn{
+  background:none;border:none;
+  font-size:1.2rem;color:#d35b5b;
+  position:relative;margin:0 8px;
+}
+.cart-badge{
+  position:absolute;top:-6px;right:-6px;
+  background:#F4C2C2;font-size:10px;
+  padding:2px 6px;border-radius:50%;
+}
+.login-btn{
+  background:#d35b5b;color:#fff;
+  border-radius:30px;padding:6px 18px;
+  font-size:0.9rem;
+}
+
+/* ABOVE FOLD */
+.above-the-fold{
+  height:calc(100vh - 80px);
+  background:#fff;
+  padding:25px;
+  border-radius:18px;
+}
+
+/* HERO */
+.hero-slider{overflow:hidden;margin-bottom:30px}
+.hero-track{
+  display:flex;gap:22px;width:max-content;
+  animation:slide 25s linear infinite;
+}
+.hero-slider:hover .hero-track{animation-play-state:paused}
+@keyframes slide{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.hero-card{
+  width:440px;height:240px;
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 15px 35px rgba(0,0,0,0.18);
+}
+.hero-card img{width:100%;height:100%;object-fit:cover}
+
+/* TRENDING */
+.section-title{
+  font-family:'Playfair Display',serif;
+  color:#3A2C2A;margin-bottom:15px;
+}
+.product-card{
+  width:115px;height:140px;
+  border-radius:16px;overflow:hidden;
+  background:#fff;
+  box-shadow:0 8px 18px rgba(0,0,0,0.12);
+}
+.product-card img{width:100%;height:100%;object-fit:cover}
+
+/* SCROLL ARROWS (TRENDING ONLY) */
+.scroll-wrapper{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:15px;
+}
+.scroll-row{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  padding:0 10px;
+}
+.scroll-row::-webkit-scrollbar{display:none}
+
+.scroll-btn{
+  background:#d35b5b;
+  color:#fff;
+  border:none;
+  width:36px;height:36px;
+  border-radius:50%;
+  font-size:20px;
+  margin:0 6px;
+  cursor:pointer;
+}
+
+/* ABOUT SECTION */
+.about-section{
+  display:flex;
+  flex-wrap:wrap;
+  gap:40px;
+  align-items:center;
+  padding:70px 0;
+}
+.about-text{flex:1; min-width:250px;}
+.about-img{flex:1; min-width:250px;}
+.about-img img{width:100%;border-radius:16px;}
+
+/* CATEGORIES */
+.white-section{background:#fff;padding:80px 0}
+
+.category-row{
+  display:flex;
+  gap:35px;
+  justify-content:center;
+  overflow-x:auto;
+  padding-bottom:15px;
+}
+.category-row::-webkit-scrollbar{display:none}
+
+.category-item{text-align:center;flex:0 0 auto}
+
+.category-card{
+  width:150px;height:150px;
+  border-radius:50%;
+  overflow:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,0.12);
+  transition:transform .3s ease;
+}
+.category-card:hover{transform:scale(1.08)}
+.category-card img{width:100%;height:100%;object-fit:cover}
+.category-name{margin-top:12px;font-weight:500;color:#3A2C2A}
+
+/* CONTACT / SOCIAL */
+.contact-section{background:#ffb5b5;padding:70px 0}
+.social-btn i{
+  transition: transform 0.3s, opacity 0.3s;
+}
+.social-btn:hover i{
+  transform: scale(1.2);
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+<div class="container">
+  <img src="Lyra.png" class="logo-img">
+  <ul class="navbar-nav mx-auto">
+    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+  </ul>
+  <div>
+    <button class="icon-btn"><i class="fa-regular fa-heart"></i></button>
+    <button class="icon-btn">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge">2</span>
+    </button>
+    <button class="btn login-btn">Login</button>
+  </div>
+</div>
+</nav>
+
+<!-- ABOVE FOLD -->
+<section id="home" class="container above-the-fold">
+<div class="hero-slider">
+  <div class="hero-track">
+    <div class="hero-card"><img src="Trendy Tradishional.jpg"></div>
+    <div class="hero-card"><img src="hero2.jpg"></div>
+    <div class="hero-card"><img src="hero3.jpg"></div>
+    <div class="hero-card"><img src="hero4.jpg"></div>
+  </div>
+</div>
+
+<h3 class="section-title text-center">Trending Products</h3>
+<div class="scroll-wrapper">
+  <button class="scroll-btn" onclick="scrollLeft('trend')">&#8249;</button>
+  <div class="scroll-row" id="trend"></div>
+  <button class="scroll-btn" onclick="scrollRight('trend')">&#8250;</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section container pb-5">
+  <div class="about-text pb-5">
+    <h3 class="section-title" style="font-family: 'Arial', sans-serif;">About Us</h3>
+    <p>
+     Welcome to Lyra Sarees—a place where tradition meets trend. We curate handpicked sarees that celebrate elegance, style, and craftsmanship, bringing you the perfect blend of timeless heritage and modern vibes. From luxurious silks to soft, breathable cottons, our collection is designed for every occasion, making you feel confident, chic, and effortlessly graceful.
+
+At Lyra, we don’t just sell sarees—we celebrate the art of draping stories, culture, and style into every piece. Our mission is to make every woman shine, whether it’s a festive celebration, a wedding, or just her everyday moments. Step into Lyra Sarees, and discover fashion that’s as timeless as it is trendy.
+    </p>
+  </div>
+  <div class="about-img">
+    <img src="about.jpg" alt="About Aurelia Sarees">
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="white-section">
+<div class="container text-center">
+<h3 class="section-title mb-4">Shop by Category</h3>
+<div class="category-row">
+  <div class="category-item">
+    <div class="category-card"><img src="silk saree.jpeg"></div>
+    <p class="category-name">Silk Sarees</p>
+  </div>
+  <div class="category-item">
+    <div class="category-card"><img src="cotton.jpeg"></div>
+    <p class="category-name">Cotton Sarees</p>
+  </div>
+  <div class="category-item">
+    <div class="category-card"><img src="Wedding.jpeg"></div>
+    <p class="category-name">Wedding</p>
+  </div>
+  <div class="category-item">
+    <div class="category-card"><img src="space.jpeg"></div>
+    <p class="category-name">Space Silks</p>
+  </div>
+  <div class="category-item">
+    <div class="category-card"><img src="Temple.jpeg"></div>
+    <p class="category-name">Temple Tales</p>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT / SOCIAL -->
+<section id="contact" class="contact-section background-Pink">
+<div class="container text-center">
+  <h3 class="section-title">Contact Us</h3>
+  <p>Follow us or reach out on social media</p>
+  <div class="d-flex justify-content-center gap-4 mt-4">
+    <a href="https://www.instagram.com/yourprofile" target="_blank" class="social-btn">
+      <i class="fab fa-instagram fa-2x" style="color:#E1306C;"></i>
+    </a>
+    <a href="https://wa.me/1234567890" target="_blank" class="social-btn">
+      <i class="fab fa-whatsapp fa-2x" style="color:#25D366;"></i>
+    </a>
+    <a href="mailto:youremail@example.com" class="social-btn">
+      <i class="fas fa-envelope fa-2x" style="color:#b2f1f3;"></i>
+    </a>
+  </div>
+</div>
+</section>
+
+<script>
+// Trending Products scroll
+function scrollLeft(id){document.getElementById(id).scrollLeft -= 200;}
+function scrollRight(id){document.getElementById(id).scrollLeft += 200;}
+
+// Dynamic trending products
+const trendingProducts = [
+  {name:"Trend1", image:"trend1.jpg"},
+  {name:"Trend2", image:"trend2.jpg"},
+  {name:"Trend3", image:"trend3.jpg"},
+  {name:"Trend4", image:"trend4.jpg"},
+];
+const container = document.getElementById("trend");
+trendingProducts.forEach(p=>{
+  const div = document.createElement("div");
+  div.classList.add("product-card");
+  div.innerHTML=`<img src="${p.image}" alt="${p.name}">`;
+  container.appendChild(div);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+  
+</script>
+</body>
+</html>
